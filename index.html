@@ -4072,7 +4072,7 @@ function spotifyEnsurePlayer() {
   window.onSpotifyWebPlaybackSDKReady = function () { spotifyCreatePlayer(); };
   var sc = document.createElement('script');
   sc.src = 'https://sdk.scdn.co/spotify-player.js';
-  sc.onerror = function () { spotifySdkLoading = false; spotifySetPlayerStatus('The Spotify player script did not load — check your connection and reopen the tab.'); };
+  sc.onerror = function () { spotifySdkLoading = false; if (!spotifyPlayer) spotifySetPlayerStatus('The Spotify player script did not load — check your connection and reopen the tab.'); };
   document.head.appendChild(sc);
   if (window.Spotify && window.Spotify.Player) spotifyCreatePlayer();
 }
