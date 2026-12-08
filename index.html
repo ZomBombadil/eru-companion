@@ -532,7 +532,7 @@
         <div id="stageAge">🥚 Egg</div>
         <div id="powerBadge">⚡ PL 1</div>
       </div>
-      <div id="ver">v3.3.2</div>
+      <div id="ver"></div>
       <button id="soundBtn" title="Sound on/off" aria-label="toggle sound">🔊</button>
       <button id="settingsBtn" title="Settings" aria-label="open settings">⚙️</button>
     </header>
@@ -952,7 +952,7 @@
 <script>
 'use strict';
 /* =====================================================================
-   ERU · COSMIC COMPANION v3.3.2 — clean rewrite
+   ERU · COSMIC COMPANION v3.4.0 — clean rewrite
    Pet + Battle Arena + US Radio. Single file, no dependencies.
    ===================================================================== */
 /* ---------------- bulletproof DOM helpers ---------------- */
@@ -4402,6 +4402,7 @@ function applySettings() {
     var bs = el('brightSlider'); if (bs) bs.value = appBright;
     var bv = el('brightVal'); if (bv) bv.textContent = appBright + '%';
     var ri = el('releaseInfo'); if (ri) ri.textContent = 'Version ' + APP_VERSION + ' · Built ' + BUILD_DATE + ' · com.zombombadil.erucompanion';
+    var vb = el('ver'); if (vb) vb.textContent = 'v' + APP_VERSION;
   } catch (e) {}
 }
 function openSettings() { var sh = el('settingsSheet'); if (sh) sh.classList.add('open'); applySettings(); try { sfx(function(){SFX.tap();}); } catch (e) {} }
