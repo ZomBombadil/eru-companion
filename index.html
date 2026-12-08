@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#031007">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="pwa-icons/icon-192.png">
-<title>Eru · Cosmic Companion v3.3.3 🌌</title>
+<title>Eru · Cosmic Companion v3.4.0 🌌</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { height:100%; }
@@ -435,6 +435,41 @@
   @keyframes ballShake { 0%,100% { transform:translateX(0) rotate(0); } 20% { transform:translateX(-14px) rotate(-8deg); } 40% { transform:translateX(12px) rotate(7deg); } 60% { transform:translateX(-10px) rotate(-5deg); } 80% { transform:translateX(8px) rotate(4deg); } }
   #ballAnswer { min-height:64px; margin:12px 0; padding:12px; background:rgba(6,19,11,.92); border:2px solid #1fdc5a; border-radius:14px; color:#c9ffd9; font-size:15px; line-height:1.5; }
   #ballQuestion { width:100%; padding:13px 14px; font-size:15px; font-family:inherit; background:#06130b; border:2px solid #1fdc5a; border-radius:14px; color:#c9ffd9; outline:none; margin:10px 0; box-sizing:border-box; }
+  /* ---------------- Spotify tab ---------------- */
+  #spotifyAddRow { display:flex; gap:8px; margin:10px 0; }
+  #spotifyAddInput { flex:1; min-width:0; padding:13px 14px; font-size:15px; font-family:inherit; background:#06130b; border:2px solid #1fdc5a; border-radius:14px; color:#c9ffd9; outline:none; box-sizing:border-box; }
+  #spotifyAddRow .bigbtn { margin:0; flex:0 0 auto; }
+  .spotCard { margin:12px 0; }
+  .spotCard iframe { display:block; width:100%; border:0; border-radius:12px; }
+  .spotCardBar { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 4px 0; }
+  .spotCardBar a { font-size:13px; }
+  .spotRemove { background:none; border:0; color:inherit; opacity:.7; font-size:13px; cursor:pointer; padding:4px 6px; }
+  #spotifyClientRow, #spotifySearchRow { display:flex; gap:8px; margin:10px 0; }
+  #spotifyClientId, #spotifySearchInput { flex:1; min-width:0; padding:13px 14px; font-size:15px; font-family:inherit; background:#06130b; border:2px solid #1fdc5a; border-radius:14px; color:#c9ffd9; outline:none; box-sizing:border-box; }
+  #spotifyClientRow .bigbtn, #spotifySearchRow .bigbtn { margin:0; flex:0 0 auto; }
+  .spotNP { display:flex; gap:10px; align-items:flex-start; margin:12px 0; padding:10px; border:2px solid #1fdc5a; border-radius:14px; background:rgba(31,220,90,.06); }
+  .spotNP img { border-radius:8px; }
+  .spotNPInfo { flex:1; min-width:0; }
+  #spotNPTitle { font-weight:700; }
+  #spotNPArtist { opacity:.8; font-size:14px; margin-bottom:6px; }
+  #spotNPSeek { width:100%; }
+  .spotNPControls { display:flex; gap:8px; align-items:center; margin-top:6px; }
+  .spotCtl { background:#0a2413; border:2px solid #1fdc5a; color:#7dff9e; border-radius:10px; font-size:16px; padding:6px 12px; cursor:pointer; }
+  #spotVol { flex:1; min-width:60px; }
+  .spotProfile { display:flex; gap:10px; align-items:center; margin:10px 0; }
+  .spotProfile img { width:48px; height:48px; border-radius:50%; }
+  .spotGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; margin:10px 0; }
+  .spotCard2 { border:2px solid #1fdc5a; border-radius:12px; padding:8px; background:rgba(31,220,90,.05); }
+  .spotCard2 img { width:100%; border-radius:8px; }
+  .spotCard2 .t { font-weight:700; font-size:14px; margin:6px 0 2px; }
+  .spotCard2 .s { opacity:.75; font-size:12px; }
+  .spotRow { display:flex; gap:10px; align-items:center; padding:8px 4px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .spotRow img { width:44px; height:44px; border-radius:6px; }
+  .spotRow .t { flex:1; min-width:0; }
+  .spotRow .t b { display:block; font-size:14px; }
+  .spotRow .t span { opacity:.75; font-size:12px; }
+  .spotMiniBtn { background:#0a2413; border:2px solid #1fdc5a; color:#7dff9e; border-radius:10px; font-size:14px; padding:6px 10px; cursor:pointer; flex:0 0 auto; }
+  .spotSection { font-weight:700; margin:16px 0 4px; }
   /* ---------- v3.3 settings ---------- */
   #settingsBtn { background:#0a2413; border:2px solid #1fdc5a; color:#7dff9e; border-radius:12px;
     font-size:18px; width:44px; height:44px; cursor:pointer; touch-action:manipulation; }
@@ -729,6 +764,63 @@
     <button class="bigbtn" id="btnMusicStop" style="display:none">⏹ STOP MUSIC</button>
   </div>
 
+  <!-- ============ SPOTIFY VIEW ============ -->
+  <div class="view" id="viewSpotify" style="display:none">
+    <div id="jobsHead">
+      <div id="jobsTitle">🎧 SPOTIFY</div>
+    </div>
+    <div id="spotifyPortal">
+      <div id="spotifyLoggedOut">
+        <p class="cohBlurb">Log in with your own Spotify account and your playlists, liked songs and top tracks stream right here — the player keeps going while you use other tabs, just like radio.</p>
+        <p class="cohBlurb">⚙️ One-time setup (free, about 2 minutes):</p>
+        <p class="cohBlurb">1. Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a>, log in with Spotify, and Create app.</p>
+        <p class="cohBlurb">2. In the app settings, add these Redirect URIs:<br><span id="spotifyRedirectUris">https://zombombadil.github.io/eru-companion/ and https://1568626363190083584.discordsays.com/</span></p>
+        <p class="cohBlurb">3. Copy the app's Client ID, paste it below, and tap Connect.</p>
+        <div id="spotifyClientRow">
+          <input id="spotifyClientId" maxlength="100" placeholder="Paste your Spotify Client ID…" aria-label="Spotify Client ID">
+          <button class="bigbtn" id="btnSpotifyConnect">🔗 CONNECT</button>
+        </div>
+        <div id="spotifyAuthStatus" class="cohBlurb"></div>
+        <p class="cohBlurb" id="spotifyDiscordNote" style="display:none">In Discord, Spotify login opens your browser — the music streams on the website version. Your shelf below still plays here.</p>
+        <p class="cohBlurb">🎧 Streaming inside the app needs Spotify Premium. Without Premium you can still browse and search, and every item has an Open in Spotify button.</p>
+        <p class="cohBlurb">Your Client ID is not a secret — it only identifies the app — and it is stored on your device only. Spotify login does not work inside the Android app yet; use the website version to connect.</p>
+      </div>
+      <div id="spotifyLoggedIn" style="display:none">
+        <div id="spotifyProfile"></div>
+        <div id="spotifyNowPlaying" class="spotNP" style="display:none">
+          <img id="spotNPArt" src="" alt="" width="64" height="64">
+          <div class="spotNPInfo">
+            <div id="spotNPTitle">—</div>
+            <div id="spotNPArtist">—</div>
+            <input id="spotNPSeek" type="range" min="0" max="1000" value="0" aria-label="Seek in track">
+            <div class="spotNPControls">
+              <button class="spotCtl" id="spotPrev" aria-label="Previous">⏮</button>
+              <button class="spotCtl" id="spotPlayPause" aria-label="Play or pause">▶</button>
+              <button class="spotCtl" id="spotNext" aria-label="Next">⏭</button>
+              <input id="spotVol" type="range" min="0" max="100" value="80" aria-label="Volume">
+            </div>
+          </div>
+        </div>
+        <div id="spotifyPlayerStatus" class="cohBlurb"></div>
+        <div id="spotifySearchRow">
+          <input id="spotifySearchInput" maxlength="120" placeholder="Search Spotify…" aria-label="Search Spotify">
+          <button class="bigbtn" id="btnSpotifySearch">🔍 SEARCH</button>
+        </div>
+        <div id="spotifySearchResults"></div>
+        <div id="spotifyBrowse"></div>
+        <button class="bigbtn" id="btnSpotifyDisconnect">🚪 LOG OUT OF SPOTIFY</button>
+      </div>
+    </div>
+    <p class="cohBlurb">— No-login shelf —</p>
+    <div id="spotifyAddRow">
+      <input id="spotifyAddInput" maxlength="300" placeholder="Paste a Spotify link… (playlist, album, track, artist)" aria-label="Spotify link to add">
+      <button class="bigbtn" id="btnSpotifyAdd">➕ ADD</button>
+    </div>
+    <div id="spotifyStatus" class="cohBlurb"></div>
+    <div id="spotifyList"></div>
+    <p class="cohBlurb">In Discord, Spotify embeds need the /spotify portal row added — if a player shows blank in a voice channel, that is why.</p>
+  </div>
+
   <!-- ============ 8 BALL VIEW ============ -->
   <div class="view" id="viewBall" style="display:none">
     <div id="jobsHead">
@@ -847,6 +939,7 @@
   <button id="tabRadioBtn" class="tabbtn"><span class="e">📻</span>RADIO</button>
   <button id="tabJobsBtn" class="tabbtn"><span class="e">💠</span>JOBS</button>
   <button id="tabMusicBtn" class="tabbtn"><span class="e">🎵</span>MUSIC</button>
+  <button id="tabSpotifyBtn" class="tabbtn"><span class="e">🎧</span>SPOTIFY</button>
   <button id="tabBallBtn" class="tabbtn"><span class="e">🔮</span>8 BALL</button>
   <button id="tabVaultBtn" class="tabbtn"><span class="e">🏰</span>VAULT</button>
   <button id="tabShopBtn" class="tabbtn"><span class="e">🛒</span>SHOP</button>
@@ -1363,8 +1456,8 @@ function applyOfflineProgress() {
 /* ---------------- THE tab system: one small auditable function ----------------
    Sound can never block navigation: the switch happens first, sound after,
    inside try/catch. Body class AND direct style.display both set. */
-const VIEW_IDS = { pet: 'viewPet', arena: 'viewArena', radio: 'viewRadio', jobs: 'viewJobs', music: 'viewMusic', ball: 'viewBall', vault: 'viewVault', shop: 'viewShop' };
-const TAB_IDS  = { pet: 'tabPetBtn', arena: 'tabArenaBtn', radio: 'tabRadioBtn', jobs: 'tabJobsBtn', music: 'tabMusicBtn', ball: 'tabBallBtn', vault: 'tabVaultBtn', shop: 'tabShopBtn' };
+const VIEW_IDS = { pet: 'viewPet', arena: 'viewArena', radio: 'viewRadio', jobs: 'viewJobs', music: 'viewMusic', spotify: 'viewSpotify', ball: 'viewBall', vault: 'viewVault', shop: 'viewShop' };
+const TAB_IDS  = { pet: 'tabPetBtn', arena: 'tabArenaBtn', radio: 'tabRadioBtn', jobs: 'tabJobsBtn', music: 'tabMusicBtn', spotify: 'tabSpotifyBtn', ball: 'tabBallBtn', vault: 'tabVaultBtn', shop: 'tabShopBtn' };
 let currentView = 'pet';
 function showView(which) {
   if (!VIEW_IDS[which]) which = 'pet';
@@ -1381,6 +1474,7 @@ function showView(which) {
     if (which === 'jobs') { renderShards(); renderHerbs(); renderPower(); }
   } catch (e) {}
   try { if (which === 'music') renderMusic(); } catch (e) {}
+  try { if (which === 'spotify') renderSpotify(); } catch (e) {}
   try { if (which === 'vault') renderVault(); } catch (e) {}
   try { if (which === 'shop') { renderGearShop(); renderShards(); } } catch (e) {}
   try { applyCustom(); } catch (e) {}
@@ -3355,6 +3449,7 @@ function rSetMinimized(min) {
 function rTogglePlay() {
   if (!rCurrentUuid) return;
   const au = rAudio(); if (!au) return;
+  try { spotifyPauseAll(); } catch (e) {}
   if (au.paused) {
     rErrFlag = null;
     try { const pr = au.play(); if (pr && pr.catch) pr.catch(function () { rStreamError(rCurrentUuid); }); } catch (e) { rStreamError(rCurrentUuid); }
@@ -3365,6 +3460,7 @@ function rPlay(uuid) {
   if (!s) return false;
   if (!s.url) { if (s.homepage) { try { window.open(s.homepage, '_blank', 'noopener'); } catch (e) {} } return true; }
   const a = rAudio(); if (!a) return false;
+  try { spotifyPauseAll(); } catch (e) {}
   try { a.volume = (typeof appVol === 'number') ? appVol : 1; } catch (e) {}
   rCurrentUuid = uuid; rErrFlag = null;
   try { a.src = dcUrl(s.url); } catch (e) {}
@@ -3625,8 +3721,8 @@ function registerSW() {
 }
 
 /* ================= v3.3: MUSIC + 8 BALL + SETTINGS ================= */
-const APP_VERSION = '3.3.3';
-const BUILD_DATE = '2026-11-09';
+const APP_VERSION = '3.4.0';
+const BUILD_DATE = '2026-12-08';
 const SITE_BASE = 'https://zombombadil.github.io/zombombadil-site/';
 
 /* ---------------- Discord Activities (Embedded App SDK 2.5.0, MIT) ----------------
@@ -3665,7 +3761,8 @@ var DC_PROXY = [
   ['ihrhls', 'stream.revma.ihrhls.com'],
   ['amper', 'live.amperwave.net'],
   ['cdnstream', 'pacificmedia.cdnstream1.com'],
-  ['atc', 'radio.abovethecloudsradio.com']
+  ['atc', 'radio.abovethecloudsradio.com'],
+  ['spotify', 'open.spotify.com']
 ];
 /* Rewrite an absolute external URL to its Discord proxy path, or return it
    unchanged outside Discord (and for hosts with no mapping — Discord's CSP will
@@ -3701,6 +3798,7 @@ async function dcInit(clientIdOverride) {
   try {
     var mod = await import('./discord-sdk.mjs');
     var sdk = new mod.DiscordSDK(cid);
+    try { window.dcSdkInstance = sdk; } catch (e) {}
     var done = false;
     try {
       await Promise.race([
@@ -3749,6 +3847,427 @@ function musicFlat() {
     out.push({ album: MUSIC_TRACKS[a].album, title: MUSIC_TRACKS[a].tracks[i].t, url: SITE_BASE + MUSIC_TRACKS[a].tracks[i].f });
   return out;
 }
+/* ---------------- Spotify tab: paste-a-link shelf ----------------
+   No login needed: Spotify's public embed player does the playing.
+   Saved links live in localStorage (eru-spotify-v1). In Discord the
+   embed URL is rewritten through the /.proxy/spotify/ mapping (portal
+   row /spotify -> open.spotify.com, added by Nicholas). */
+var SPOTIFY_STORE = 'eru-spotify-v1';
+function spotifyLoad() {
+  try { var a = JSON.parse(localStorage.getItem(SPOTIFY_STORE) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function spotifySave(list) {
+  try { localStorage.setItem(SPOTIFY_STORE, JSON.stringify(list)); } catch (e) {}
+}
+function parseSpotifyLink(raw) {
+  if (!raw) return null;
+  var s = String(raw).trim();
+  var m = s.match(/open\.spotify\.com\/(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]+)/);
+  if (m) return { type: m[1], id: m[2] };
+  m = s.match(/^spotify:(track|album|playlist|artist|episode|show):([A-Za-z0-9]+)$/);
+  if (m) return { type: m[1], id: m[2] };
+  return null;
+}
+function spotifyEmbedUrl(item) {
+  var u = 'https://open.spotify.com/embed/' + item.type + '/' + item.id + '?utm_source=generator&theme=0';
+  try { return dcUrl(u); } catch (e) { return u; }
+}
+function spotifyHeight(type) { return (type === 'track' || type === 'episode') ? 152 : 352; }
+function renderSpotify() {
+  try { spotifyRenderAuth(); } catch (e) {}
+  var list = el('spotifyList'); if (!list) return;
+  var items = spotifyLoad();
+  var status = el('spotifyStatus');
+  if (!items.length) {
+    list.innerHTML = '<p class="cohBlurb">Nothing on the shelf yet — paste a Spotify link above to add your first playlist, album or track. 🎧</p>';
+    if (status) status.textContent = '';
+    return;
+  }
+  var html = '';
+  items.forEach(function (it, i) {
+    var open = 'https://open.spotify.com/' + it.type + '/' + it.id;
+    html += '<div class="spotCard"><iframe src="' + spotifyEmbedUrl(it) + '" height="' + spotifyHeight(it.type) + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'
+      + '<div class="spotCardBar"><a href="' + open + '" target="_blank" rel="noopener">↗ Open in Spotify</a>'
+      + '<button class="spotRemove" data-spot-remove="' + i + '">✕ Remove</button></div></div>';
+  });
+  list.innerHTML = html;
+  if (status) status.textContent = items.length + (items.length === 1 ? ' item' : ' items') + ' on your Spotify shelf.';
+}
+function bindSpotify() {
+  var btn = el('btnSpotifyAdd'); if (!btn || btn._spotBound) return; btn._spotBound = true;
+  onTap(btn, function () {
+    var input = el('spotifyAddInput'); if (!input) return;
+    var parsed = parseSpotifyLink(input.value);
+    var status = el('spotifyStatus');
+    if (!parsed) { if (status) status.textContent = 'That link does not look like a Spotify playlist, album, track or artist — paste the link from the Spotify app or website.'; return; }
+    var items = spotifyLoad();
+    if (items.some(function (it) { return it.type === parsed.type && it.id === parsed.id; })) {
+      if (status) status.textContent = 'That one is already on your shelf.';
+      input.value = ''; return;
+    }
+    items.push(parsed); spotifySave(items); input.value = '';
+    renderSpotify();
+    if (status) status.textContent = 'Added to your Spotify shelf. 🎧';
+  });
+  var list = el('spotifyList');
+  if (list) list.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-spot-remove]') : null;
+    if (!t) return;
+    var idx = parseInt(t.getAttribute('data-spot-remove'), 10);
+    var items = spotifyLoad();
+    if (!isNaN(idx) && items[idx]) { items.splice(idx, 1); spotifySave(items); renderSpotify(); }
+  });
+}
+
+/* ---------------- Spotify portal: login + streaming (PKCE) ----------------
+   Your own Spotify, inside the app. Login uses Spotify's Authorization
+   Code flow with PKCE (no secret — the Client ID is public by design).
+   Playback uses the Spotify Web Playback SDK, so the player lives in the
+   page and keeps playing across tabs, exactly like the radio player.
+   Streaming inside the app needs Spotify Premium. Login works on the
+   website version; in Discord it opens your browser (tokens live on the
+   website origin); the Android app cannot receive the login redirect. */
+var SPOTIFY_CLIENT_KEY = 'eru-spotify-client-v1';
+var SPOTIFY_TOKEN_KEY = 'eru-spotify-token-v1';
+var SPOTIFY_WEB_URL = 'https://zombombadil.github.io/eru-companion/';
+var SPOTIFY_DC_URL = 'https://1568626363190083584.discordsays.com/';
+var SPOTIFY_SCOPES = 'streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state user-read-currently-playing playlist-read-private playlist-read-collaborative user-library-read user-top-read user-read-recently-played';
+var spotifyPlayer = null, spotifyDeviceId = null, spotifyBrowseLoaded = false, spotifyNPTimer = null, spotifySdkLoading = false;
+function spotifyClientId() { try { return (localStorage.getItem(SPOTIFY_CLIENT_KEY) || '').trim(); } catch (e) { return ''; } }
+function spotifyTokens() { try { var t = JSON.parse(localStorage.getItem(SPOTIFY_TOKEN_KEY) || 'null'); return (t && t.access_token) ? t : null; } catch (e) { return null; } }
+function spotifySaveTokens(t) { try { localStorage.setItem(SPOTIFY_TOKEN_KEY, JSON.stringify(t)); } catch (e) {} }
+function spotifyRedirectUri() {
+  if (typeof DC_IN !== 'undefined' && DC_IN) return SPOTIFY_DC_URL;
+  try {
+    var p = location.pathname || '/';
+    if (p.slice(-10) === 'index.html') p = p.slice(0, -10);
+    return location.origin + p;
+  } catch (e) { return SPOTIFY_WEB_URL; }
+}
+function spotifyB64url(buf) {
+  var bytes = new Uint8Array(buf), s = '';
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  var b = btoa(s);
+  return b.split('+').join('-').split('/').join('_').split('=').join('');
+}
+function spotifyRandom(n) {
+  var a = new Uint8Array(n); crypto.getRandomValues(a);
+  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', s = '';
+  for (var i = 0; i < a.length; i++) s += chars.charAt(a[i] % chars.length);
+  return s;
+}
+async function spotifyChallenge(verifier) {
+  var data = new TextEncoder().encode(verifier);
+  var hash = await crypto.subtle.digest('SHA-256', data);
+  return spotifyB64url(hash);
+}
+function spotifySetStatus(msg) { var s = el('spotifyAuthStatus'); if (s) s.textContent = msg || ''; }
+function spotifySetPlayerStatus(msg) { var s = el('spotifyPlayerStatus'); if (s) s.textContent = msg || ''; }
+async function spotifyLogin() {
+  var cid = spotifyClientId();
+  if (!cid) { spotifySetStatus('Paste your Spotify Client ID first — see step 3 above.'); return; }
+  if (!window.crypto || !crypto.subtle) { spotifySetStatus('This browser cannot do a secure Spotify login. Open the website version in your browser instead.'); return; }
+  var verifier = spotifyRandom(64), state = spotifyRandom(24);
+  var challenge = await spotifyChallenge(verifier);
+  var redirect = (typeof DC_IN !== 'undefined' && DC_IN) ? SPOTIFY_WEB_URL : spotifyRedirectUri();
+  try { sessionStorage.setItem('eru-spotify-auth', JSON.stringify({ verifier: verifier, state: state, redirect: redirect })); } catch (e) {}
+  var u = 'https://accounts.spotify.com/authorize?client_id=' + encodeURIComponent(cid)
+    + '&response_type=code&redirect_uri=' + encodeURIComponent(redirect)
+    + '&scope=' + encodeURIComponent(SPOTIFY_SCOPES)
+    + '&code_challenge_method=S256&code_challenge=' + encodeURIComponent(challenge)
+    + '&state=' + encodeURIComponent(state);
+  if (typeof DC_IN !== 'undefined' && DC_IN) {
+    var inst = null;
+    try { inst = window.dcSdkInstance; } catch (e) {}
+    if (inst && inst.commands && inst.commands.openExternalLink) {
+      inst.commands.openExternalLink({ url: u });
+      spotifySetStatus('Spotify login opened in your browser — finish it there and the music streams on the website version.');
+      return;
+    }
+    spotifySetStatus('Spotify login needs the website version — open the site in your browser to connect.');
+    return;
+  }
+  location.href = u;
+}
+async function spotifyExchange(code, redirect) {
+  var cid = spotifyClientId();
+  var body = 'grant_type=authorization_code&code=' + encodeURIComponent(code)
+    + '&redirect_uri=' + encodeURIComponent(redirect)
+    + '&client_id=' + encodeURIComponent(cid);
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('eru-spotify-auth') || 'null'); } catch (e) {}
+  if (saved && saved.verifier) body += '&code_verifier=' + encodeURIComponent(saved.verifier);
+  var r = await fetch('https://accounts.spotify.com/api/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+  if (!r.ok) throw new Error('token exchange failed: ' + r.status);
+  var t = await r.json();
+  t.expires_at = Date.now() + (t.expires_in || 3600) * 1000;
+  spotifySaveTokens(t);
+  return t;
+}
+async function spotifyRefresh() {
+  var t = spotifyTokens(); if (!t || !t.refresh_token) return null;
+  var body = 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(t.refresh_token)
+    + '&client_id=' + encodeURIComponent(spotifyClientId());
+  var r = await fetch('https://accounts.spotify.com/api/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+  if (!r.ok) return null;
+  var nt = await r.json();
+  nt.refresh_token = nt.refresh_token || t.refresh_token;
+  nt.expires_at = Date.now() + (nt.expires_in || 3600) * 1000;
+  spotifySaveTokens(nt);
+  return nt;
+}
+async function spotifyApi(path, opts) {
+  opts = opts || {};
+  var t = spotifyTokens(); if (!t) throw new Error('not logged in');
+  if (t.expires_at && Date.now() > t.expires_at - 60000) { t = await spotifyRefresh() || t; }
+  var headers = { 'Authorization': 'Bearer ' + t.access_token };
+  if (opts.body) headers['Content-Type'] = 'application/json';
+  var r = await fetch('https://api.spotify.com/v1' + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  if (r.status === 401) {
+    var nt = await spotifyRefresh();
+    if (nt) {
+      headers.Authorization = 'Bearer ' + nt.access_token;
+      r = await fetch('https://api.spotify.com/v1' + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    }
+  }
+  if (r.status === 204) return null;
+  if (!r.ok) throw new Error('spotify api ' + r.status);
+  return await r.json();
+}
+async function spotifyHandleCallback() {
+  var q = null;
+  try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  var code = q.get('code'), state = q.get('state'), err = q.get('error');
+  if (err) { spotifySetStatus('Spotify login was cancelled or refused.'); return; }
+  if (!code) return;
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('eru-spotify-auth') || 'null'); } catch (e) {}
+  if (!saved || saved.state !== state) { spotifySetStatus('Spotify login reply did not match this device — try connecting again.'); return; }
+  try {
+    await spotifyExchange(code, saved.redirect || spotifyRedirectUri());
+    try { history.replaceState({}, '', location.pathname); } catch (e) {}
+    spotifyBrowseLoaded = false;
+    spotifyRenderAuth();
+    spotifySetStatus('Connected to Spotify.');
+  } catch (e) {
+    spotifySetStatus('Spotify login did not complete — check the Client ID and Redirect URIs, then try again.');
+  }
+}
+function spotifyLogout() {
+  try { localStorage.removeItem(SPOTIFY_TOKEN_KEY); } catch (e) {}
+  try { if (spotifyPlayer) spotifyPlayer.disconnect(); } catch (e) {}
+  spotifyPlayer = null; spotifyDeviceId = null; spotifyBrowseLoaded = false;
+  try { if (spotifyNPTimer) clearInterval(spotifyNPTimer); } catch (e) {}
+  spotifyNPTimer = null;
+  spotifyRenderAuth();
+}
+function spotifyPauseAll() {
+  try { if (spotifyPlayer) spotifyPlayer.pause(); } catch (e) {}
+}
+function spotifyEnsurePlayer() {
+  var t = spotifyTokens(); if (!t) return;
+  if (spotifyPlayer || spotifySdkLoading) return;
+  if (typeof DC_IN !== 'undefined' && DC_IN) return;
+  spotifySdkLoading = true;
+  window.onSpotifyWebPlaybackSDKReady = function () { spotifyCreatePlayer(); };
+  var sc = document.createElement('script');
+  sc.src = 'https://sdk.scdn.co/spotify-player.js';
+  sc.onerror = function () { spotifySdkLoading = false; spotifySetPlayerStatus('The Spotify player script did not load — check your connection and reopen the tab.'); };
+  document.head.appendChild(sc);
+  if (window.Spotify && window.Spotify.Player) spotifyCreatePlayer();
+}
+function spotifyCreatePlayer() {
+  if (spotifyPlayer) return;
+  try {
+    var player = new Spotify.Player({
+      name: 'Eru Companion',
+      getOAuthToken: function (cb) {
+        var t = spotifyTokens();
+        if (t && t.expires_at && Date.now() > t.expires_at - 60000) {
+          spotifyRefresh().then(function (nt) { cb((nt || t).access_token); });
+        } else if (t) { cb(t.access_token); }
+      },
+      volume: 0.8
+    });
+    spotifyPlayer = player;
+    player.addListener('ready', function (e) { spotifyDeviceId = e.device_id; spotifySetPlayerStatus('Player ready — pick something to play.'); });
+    player.addListener('not_ready', function () { spotifyDeviceId = null; });
+    player.addListener('initialization_error', function (e) { spotifySetPlayerStatus('Spotify could not start the player here (' + (e.message || 'error') + '). Streaming inside the app needs Spotify Premium.'); });
+    player.addListener('authentication_error', function () { spotifySetPlayerStatus('Spotify login expired — log out and connect again.'); });
+    player.addListener('account_error', function () { spotifySetPlayerStatus('This Spotify account cannot stream in the app — streaming needs Spotify Premium.'); });
+    player.addListener('player_state_changed', function (state) { spotifyOnState(state); });
+    player.connect();
+  } catch (e) { spotifySetPlayerStatus('The Spotify player did not start.'); }
+}
+function spotifyPauseOthers() {
+  try { var ra = el('radioAudio'); if (ra) ra.pause(); } catch (e) {}
+  try { var ma = el('musicAudio'); if (ma) ma.pause(); musicCurrent = -1; renderMusic(); } catch (e) {}
+}
+function spotifyOnState(state) {
+  if (!state) return;
+  spotifyUpdateNP(state);
+  if (!state.paused) {
+    spotifyPauseOthers();
+    if (!spotifyNPTimer) {
+      spotifyNPTimer = setInterval(function () {
+        try { if (spotifyPlayer) spotifyPlayer.getCurrentState().then(function (s) { if (s) spotifyUpdateNP(s); }); } catch (e) {}
+      }, 1000);
+    }
+  } else {
+    if (spotifyNPTimer) { clearInterval(spotifyNPTimer); spotifyNPTimer = null; }
+  }
+}
+function spotifyUpdateNP(state) {
+  var np = el('spotifyNowPlaying'); if (!np) return;
+  var tr = state.track_window && state.track_window.current_track;
+  if (!tr) { np.style.display = 'none'; return; }
+  np.style.display = 'flex';
+  var art = el('spotNPArt');
+  if (art && tr.album && tr.album.images && tr.album.images.length) art.src = tr.album.images[tr.album.images.length - 1].url || tr.album.images[0].url;
+  var ti = el('spotNPTitle'); if (ti) ti.textContent = tr.name || '—';
+  var ar = el('spotNPArtist'); if (ar) ar.textContent = (tr.artists || []).map(function (a) { return a.name; }).join(', ');
+  var sk = el('spotNPSeek');
+  if (sk && state.duration) { sk.max = state.duration; sk.value = state.position || 0; }
+  var pp = el('spotPlayPause'); if (pp) pp.textContent = state.paused ? '▶' : '⏸';
+}
+async function spotifyPlayContext(uri) {
+  if (!spotifyDeviceId) { spotifySetPlayerStatus('Player is still waking up — give it a few seconds, then try again.'); return; }
+  try {
+    await spotifyApi('/me/player/play?device_id=' + encodeURIComponent(spotifyDeviceId), { method: 'PUT', body: { context_uri: uri } });
+    spotifyPauseOthers();
+  } catch (e) { spotifySetPlayerStatus('Spotify could not start that — is the player ready?'); }
+}
+async function spotifyPlayTrack(uri) {
+  if (!spotifyDeviceId) { spotifySetPlayerStatus('Player is still waking up — give it a few seconds, then try again.'); return; }
+  try {
+    await spotifyApi('/me/player/play?device_id=' + encodeURIComponent(spotifyDeviceId), { method: 'PUT', body: { uris: [uri] } });
+    spotifyPauseOthers();
+  } catch (e) { spotifySetPlayerStatus('Spotify could not start that — is the player ready?'); }
+}
+function spotifyEsc(s) { return String(s == null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
+function spotifyTrackRow(tr) {
+  var img = (tr.album && tr.album.images && tr.album.images.length) ? tr.album.images[tr.album.images.length - 1].url : '';
+  var artists = (tr.artists || []).map(function (a) { return a.name; }).join(', ');
+  return '<div class="spotRow">' + (img ? '<img src="' + spotifyEsc(img) + '" alt="">' : '')
+    + '<div class="t"><b>' + spotifyEsc(tr.name) + '</b><span>' + spotifyEsc(artists) + '</span></div>'
+    + '<button class="spotMiniBtn" data-spot-track="' + spotifyEsc(tr.uri) + '">▶ Play</button>'
+    + '<a href="https://open.spotify.com/track/' + spotifyEsc(tr.id) + '" target="_blank" rel="noopener">↗</a></div>';
+}
+function spotifyPlaylistCard(pl) {
+  var img = (pl.images && pl.images.length) ? pl.images[0].url : '';
+  var open = (pl.external_urls && pl.external_urls.spotify) ? pl.external_urls.spotify : ('https://open.spotify.com/playlist/' + pl.id);
+  var total = (pl.tracks && typeof pl.tracks.total === 'number') ? pl.tracks.total : 0;
+  return '<div class="spotCard2">' + (img ? '<img src="' + spotifyEsc(img) + '" alt="">' : '')
+    + '<div class="t">' + spotifyEsc(pl.name) + '</div>'
+    + '<div class="s">' + total + ' tracks</div>'
+    + '<button class="spotMiniBtn" data-spot-context="' + spotifyEsc(pl.uri) + '">▶ Play</button> '
+    + '<a href="' + spotifyEsc(open) + '" target="_blank" rel="noopener">↗ Open</a></div>';
+}
+async function spotifyRenderBrowse() {
+  if (spotifyBrowseLoaded) return;
+  var box = el('spotifyBrowse'); if (!box) return;
+  box.innerHTML = '<p class="cohBlurb">Loading your Spotify…</p>';
+  try {
+    var pls = await spotifyApi('/me/playlists?limit=50');
+    var top = await spotifyApi('/me/top/tracks?limit=10&time_range=short_term');
+    var rec = await spotifyApi('/me/player/recently-played?limit=10');
+    var liked = await spotifyApi('/me/tracks?limit=10');
+    var h = '';
+    if (pls && pls.items && pls.items.length) {
+      h += '<div class="spotSection">Your Playlists</div><div class="spotGrid">';
+      pls.items.forEach(function (pl) { h += spotifyPlaylistCard(pl); });
+      h += '</div>';
+    }
+    if (top && top.items && top.items.length) {
+      h += '<div class="spotSection">Your Top Tracks</div>';
+      top.items.forEach(function (tr) { h += spotifyTrackRow(tr); });
+    }
+    if (rec && rec.items && rec.items.length) {
+      h += '<div class="spotSection">Recently Played</div>';
+      rec.items.forEach(function (it) { if (it.track) h += spotifyTrackRow(it.track); });
+    }
+    if (liked && liked.items && liked.items.length) {
+      h += '<div class="spotSection">Liked Songs</div>';
+      liked.items.forEach(function (it) { if (it.track) h += spotifyTrackRow(it.track); });
+    }
+    box.innerHTML = h || '<p class="cohBlurb">Nothing found — your Spotify looks empty from here.</p>';
+    spotifyBrowseLoaded = true;
+  } catch (e) {
+    box.innerHTML = '<p class="cohBlurb">Could not load your Spotify right now — check your connection and reopen the tab.</p>';
+  }
+}
+async function spotifySearch(q) {
+  var box = el('spotifySearchResults'); if (!box) return;
+  if (!q) { box.innerHTML = ''; return; }
+  box.innerHTML = '<p class="cohBlurb">Searching…</p>';
+  try {
+    var r = await spotifyApi('/search?q=' + encodeURIComponent(q) + '&type=track,playlist,album,artist&limit=8');
+    var h = '';
+    if (r.tracks && r.tracks.items.length) { h += '<div class="spotSection">Tracks</div>'; r.tracks.items.forEach(function (tr) { h += spotifyTrackRow(tr); }); }
+    if (r.playlists && r.playlists.items.length) { h += '<div class="spotSection">Playlists</div><div class="spotGrid">'; r.playlists.items.forEach(function (pl) { if (pl) h += spotifyPlaylistCard(pl); }); h += '</div>'; }
+    if (r.albums && r.albums.items.length) { h += '<div class="spotSection">Albums</div><div class="spotGrid">'; r.albums.items.forEach(function (al) { if (al) h += spotifyPlaylistCard({ id: al.id, name: al.name, images: al.images, tracks: { total: al.total_tracks || 0 }, uri: al.uri, external_urls: al.external_urls }); }); h += '</div>'; }
+    if (r.artists && r.artists.items.length) { h += '<div class="spotSection">Artists</div>'; r.artists.items.forEach(function (ar) { h += '<div class="spotRow"><div class="t"><b>' + spotifyEsc(ar.name) + '</b><span>Artist</span></div><a href="' + spotifyEsc(ar.external_urls.spotify) + '" target="_blank" rel="noopener">↗ Open</a></div>'; }); }
+    box.innerHTML = h || '<p class="cohBlurb">No results for that.</p>';
+  } catch (e) { box.innerHTML = '<p class="cohBlurb">Search failed — try again.</p>'; }
+}
+async function spotifyRenderAuth() {
+  var loggedIn = !!spotifyTokens();
+  var lo = el('spotifyLoggedOut'), li = el('spotifyLoggedIn');
+  if (lo) lo.style.display = loggedIn ? 'none' : '';
+  if (li) li.style.display = loggedIn ? '' : 'none';
+  var dn = el('spotifyDiscordNote');
+  if (dn) dn.style.display = (!loggedIn && typeof DC_IN !== 'undefined' && DC_IN) ? '' : 'none';
+  var cidInput = el('spotifyClientId');
+  if (cidInput && !cidInput.value) cidInput.value = spotifyClientId();
+  if (!loggedIn) return;
+  try {
+    var me = await spotifyApi('/me');
+    var prof = el('spotifyProfile');
+    if (prof && me) {
+      var img = (me.images && me.images.length) ? me.images[0].url : '';
+      prof.innerHTML = '<div class="spotProfile">' + (img ? '<img src="' + spotifyEsc(img) + '" alt="">' : '')
+        + '<div><b>' + spotifyEsc(me.display_name || me.id || 'Spotify') + '</b><br><span>' + (me.product === 'premium' ? 'Premium — streaming ready' : 'Free account — browsing works, streaming needs Premium') + '</span></div></div>';
+    }
+  } catch (e) {}
+  spotifyEnsurePlayer();
+  spotifyRenderBrowse();
+}
+function spotifyPortalBoot() {
+  var cidInput = el('spotifyClientId');
+  if (cidInput && !cidInput.value) cidInput.value = spotifyClientId();
+  onTap('btnSpotifyConnect', function () {
+    var input = el('spotifyClientId');
+    var cid = input ? input.value.trim() : '';
+    if (!cid) { spotifySetStatus('Paste your Spotify Client ID first — see step 3 above.'); return; }
+    try { localStorage.setItem(SPOTIFY_CLIENT_KEY, cid); } catch (e) {}
+    spotifySetStatus('Connecting to Spotify…');
+    spotifyLogin();
+  });
+  onTap('btnSpotifyDisconnect', function () { spotifyLogout(); });
+  onTap('btnSpotifySearch', function () { var i = el('spotifySearchInput'); spotifySearch(i ? i.value.trim() : ''); });
+  var si = el('spotifySearchInput');
+  if (si) si.addEventListener('keydown', function (e) { if (e.key === 'Enter') spotifySearch(si.value.trim()); });
+  onTap('spotPlayPause', function () { try { if (spotifyPlayer) spotifyPlayer.togglePlay(); } catch (e) {} });
+  onTap('spotNext', function () { try { if (spotifyPlayer) spotifyPlayer.nextTrack(); } catch (e) {} });
+  onTap('spotPrev', function () { try { if (spotifyPlayer) spotifyPlayer.previousTrack(); } catch (e) {} });
+  var sk = el('spotNPSeek');
+  if (sk) sk.addEventListener('change', function () { try { if (spotifyPlayer) spotifyPlayer.seek(parseInt(sk.value, 10) || 0); } catch (e) {} });
+  var vo = el('spotVol');
+  if (vo) vo.addEventListener('input', function () { try { if (spotifyPlayer) spotifyPlayer.setVolume((parseInt(vo.value, 10) || 0) / 100); } catch (e) {} });
+  function delegate(box) {
+    if (!box) return;
+    box.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-spot-context],[data-spot-track]') : null;
+      if (!t) return;
+      if (t.getAttribute('data-spot-context')) spotifyPlayContext(t.getAttribute('data-spot-context'));
+      else if (t.getAttribute('data-spot-track')) spotifyPlayTrack(t.getAttribute('data-spot-track'));
+    });
+  }
+  delegate(el('spotifyBrowse')); delegate(el('spotifySearchResults'));
+  spotifyHandleCallback();
+  spotifyRenderAuth();
+}
+
 function renderMusic() {
   var box = el('musicList'); if (!box) return;
   box.innerHTML = '';
@@ -3771,6 +4290,7 @@ function renderMusic() {
 function playMusic(j) {
   var flat = musicFlat(); var tr = flat[j]; if (!tr) return;
   var ma = el('musicAudio'); if (!ma) return;
+  try { spotifyPauseAll(); } catch (e) {}
   try { var ra = el('radioAudio'); if (ra) ra.pause(); } catch (e) {}
   if (musicCurrent === j && !ma.paused) { ma.pause(); musicCurrent = -1; renderMusic(); return; }
   musicCurrent = j;
@@ -4037,6 +4557,8 @@ function renderVault() {
     buildStars();
     const sb = el('soundBtn'); if (sb) sb.textContent = S.muted ? '🔇' : '🔊';
     bindTabs();
+    bindSpotify();
+    spotifyPortalBoot();
     bindTabScroll();
     bindVScroll();
     bindPet();
